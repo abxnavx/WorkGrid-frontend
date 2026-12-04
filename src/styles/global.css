@@ -1,0 +1,303 @@
+:root {
+  --wg-navy: #0f172a;
+  --wg-navy-elevated: #1e293b;
+  --wg-slate: #475569;
+  --wg-slate-muted: #64748b;
+  --wg-teal: #0d9488;
+  --wg-teal-hover: #0f766e;
+  --wg-teal-soft: #ccfbf1;
+  --wg-bg: #f1f5f9;
+  --wg-surface: #ffffff;
+  --wg-border: #e2e8f0;
+  --wg-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --wg-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --wg-sidebar-width: 260px;
+}
+
+body {
+  background-color: var(--wg-bg);
+  color: var(--wg-navy);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cards & Surfaces */
+.wg-card {
+  background-color: var(--wg-surface);
+  border: 1px solid var(--wg-border);
+  border-radius: 0.75rem;
+  box-shadow: var(--wg-shadow-sm);
+}
+
+.wg-card-elevated {
+  background-color: var(--wg-surface);
+  border: 1px solid var(--wg-border);
+  border-radius: 1rem;
+  box-shadow: var(--wg-shadow-md);
+}
+
+/* Form Controls */
+.wg-form-label {
+  color: var(--wg-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.wg-input.form-control {
+  border-color: var(--wg-border);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wg-input.form-control:focus {
+  border-color: var(--wg-teal);
+  box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.18);
+}
+
+.wg-input-group .form-control {
+  border-color: var(--wg-border);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+}
+
+.wg-input-group .form-control:focus {
+  border-color: var(--wg-teal);
+  box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.18);
+  z-index: 3;
+}
+
+.wg-input-group-text {
+  background-color: #f8fafc;
+  border-color: var(--wg-border);
+  color: var(--wg-slate-muted);
+}
+
+/* Buttons */
+.wg-btn-primary {
+  background-color: var(--wg-teal);
+  border-color: var(--wg-teal);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wg-btn-primary:hover,
+.wg-btn-primary:focus-visible {
+  background-color: var(--wg-teal-hover);
+  border-color: var(--wg-teal-hover);
+  color: #ffffff;
+}
+
+.wg-btn-primary:disabled {
+  background-color: var(--wg-teal);
+  border-color: var(--wg-teal);
+  opacity: 0.7;
+}
+
+/* Auth Layout */
+.wg-auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 992px) {
+  .wg-auth-shell {
+    grid-template-columns: 44% 56%;
+  }
+}
+
+.wg-auth-brand-panel {
+  background: linear-gradient(155deg, var(--wg-navy) 0%, var(--wg-navy-elevated) 65%, #134e4a 100%);
+  color: #ffffff;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wg-auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background-color: var(--wg-bg);
+}
+
+.wg-auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.wg-brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.75rem;
+  background-color: var(--wg-teal);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Admin Shell */
+.wg-admin-wrapper {
+  min-height: 100vh;
+  display: flex;
+}
+
+.wg-sidebar {
+  width: var(--wg-sidebar-width);
+  background-color: var(--wg-navy);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transform: translateX(-100%);
+  transition: transform 0.2s ease-in-out;
+}
+
+.wg-sidebar.is-open {
+  transform: translateX(0);
+}
+
+@media (min-width: 992px) {
+  .wg-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: none;
+  }
+}
+
+.wg-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.5);
+  z-index: 1035;
+}
+
+.wg-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wg-nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.wg-nav-link.active {
+  background-color: var(--wg-teal);
+  color: #ffffff;
+}
+
+.wg-nav-link.is-disabled {
+  color: #64748b;
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.wg-main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wg-topbar {
+  height: 64px;
+  background-color: var(--wg-surface);
+  border-bottom: 1px solid var(--wg-border);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.wg-content {
+  padding: 1.75rem 1.5rem;
+  flex: 1;
+}
+
+/* Tables & Sorting */
+.wg-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--wg-slate);
+  border-bottom-color: var(--wg-border);
+  white-space: nowrap;
+}
+
+.wg-sort-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.wg-sort-btn:hover {
+  color: var(--wg-navy);
+}
+
+.text-teal {
+  color: var(--wg-teal);
+}
+
+/* Modal */
+.wg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1055;
+}
+
+.wg-modal-dialog {
+  width: 100%;
+  max-width: 460px;
+}
+
+.wg-modal-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
